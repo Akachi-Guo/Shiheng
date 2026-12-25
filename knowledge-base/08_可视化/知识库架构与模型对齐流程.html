@@ -1,0 +1,102 @@
+<html style="margin:0;padding:0;">
+<title>食之以衡 本地知识库架构与模型对齐流程</title>
+<div style="width:100%;box-sizing:border-box;font-family:-apple-system,'Segoe UI','Microsoft YaHei',sans-serif;padding:20px;color:#1f2937;background:#f8fafc;">
+  <div style="font-size:20px;font-weight:700;margin-bottom:4px;">本地食物知识库架构与端侧模型对齐流程（示意）</div>
+  <div style="font-size:13px;color:#64748b;margin-bottom:16px;">数据事实只来自本地知识库；模型只做语言抽取，不产出营养数值；未提及不补全，缺失不用 0 冒充。</div>
+
+  <!-- 对账数字条 -->
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;">
+    <div style="flex:1 1 120px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:12px;text-align:center;">
+      <div style="font-size:22px;font-weight:700;color:#0f766e;">9,515</div><div style="font-size:12px;color:#64748b;">规范条目（中 1,713 / 外 7,802）</div>
+    </div>
+    <div style="flex:1 1 120px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:12px;text-align:center;">
+      <div style="font-size:22px;font-weight:700;color:#0f766e;">163,064</div><div style="font-size:12px;color:#64748b;">扩展营养素记录（nutrition_ext）</div>
+    </div>
+    <div style="flex:1 1 120px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:12px;text-align:center;">
+      <div style="font-size:22px;font-weight:700;color:#0f766e;">16</div><div style="font-size:12px;color:#64748b;">别名 / 地方名 / 译名</div>
+    </div>
+    <div style="flex:1 1 120px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:12px;text-align:center;">
+      <div style="font-size:22px;font-weight:700;color:#0f766e;">14 / 8 / 12</div><div style="font-size:12px;color:#64748b;">类别映射 / 规则 / 份量参照</div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:16px;">
+    <!-- 左：入库管线 -->
+    <div style="flex:1 1 340px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;">
+      <div style="font-size:15px;font-weight:700;margin-bottom:12px;">① 数据入库管线（可复跑，标准库无第三方依赖）</div>
+
+      <div style="font-size:12px;color:#64748b;margin-bottom:6px;">合法数据源</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <div style="flex:1 1 140px;border:1px solid #cbd5e1;border-radius:8px;padding:8px;font-size:12px;">cn-food-mcp（MIT）<br><span style="color:#64748b;">1,691 条 · 中文原料</span></div>
+        <div style="flex:1 1 140px;border:1px solid #cbd5e1;border-radius:8px;padding:8px;font-size:12px;">USDA SR Legacy（公开）<br><span style="color:#64748b;">7,793 条 · 排除 Branded/质控</span></div>
+        <div style="flex:1 1 140px;border:1px dashed #94a3b8;border-radius:8px;padding:8px;font-size:12px;">合法成分表 / 家常菜模板<br><span style="color:#64748b;">P1–P2 补入</span></div>
+      </div>
+
+      <div style="text-align:center;color:#94a3b8;font-size:14px;margin:4px 0;">↓</div>
+      <div style="border:1px solid #cbd5e1;border-radius:8px;padding:10px;font-size:12px;margin-bottom:10px;">
+        清洗 · 关键词分类（七维大类）· 跨源去重 · 缺失置 NULL（微量 0 不冒充）· 质量门校验
+      </div>
+      <div style="text-align:center;color:#94a3b8;font-size:14px;margin:4px 0;">↓</div>
+      <div style="font-size:12px;color:#64748b;margin-bottom:6px;">本地知识库 8 张表（SQLite / Room）</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <span style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:6px;padding:5px 8px;font-size:12px;">food 主表</span>
+        <span style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:6px;padding:5px 8px;font-size:12px;">nutrition_ext 扩展</span>
+        <span style="background:#f1f5f9;border:1px solid #e2e8f0;border-radius:6px;padding:5px 8px;font-size:12px;">food_alias</span>
+        <span style="background:#f1f5f9;border:1px solid #e2e8f0;border-radius:6px;padding:5px 8px;font-size:12px;">dish_template</span>
+        <span style="background:#f1f5f9;border:1px solid #e2e8f0;border-radius:6px;padding:5px 8px;font-size:12px;">portion_ref</span>
+        <span style="background:#f1f5f9;border:1px solid #e2e8f0;border-radius:6px;padding:5px 8px;font-size:12px;">category_map</span>
+        <span style="background:#f1f5f9;border:1px solid #e2e8f0;border-radius:6px;padding:5px 8px;font-size:12px;">rule</span>
+        <span style="background:#f1f5f9;border:1px solid #e2e8f0;border-radius:6px;padding:5px 8px;font-size:12px;">kb_meta</span>
+      </div>
+      <div style="margin-top:10px;font-size:12px;color:#64748b;">数据包与模型分别版本化、独立下发；`extra_attrs` JSON 预留扩展位，新增营养素不改表结构。</div>
+    </div>
+
+    <!-- 右：模型对齐 -->
+    <div style="flex:1 1 340px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;">
+      <div style="font-size:15px;font-weight:700;margin-bottom:12px;">② 端侧模型三层对齐链路</div>
+
+      <div style="border:1px solid #cbd5e1;border-left:4px solid #0f766e;border-radius:8px;padding:10px;margin-bottom:8px;">
+        <div style="font-weight:700;font-size:13px;">L1 语言抽取（Qwen3-0.6B）</div>
+        <div style="font-size:12px;color:#64748b;margin-top:4px;">抽食物名 / 份量 / 做法 / 类别倾向；只出结构化槽位，不生成营养数值。模糊量词只给区间，不出单点克数。</div>
+      </div>
+      <div style="text-align:center;color:#94a3b8;font-size:14px;">↓</div>
+
+      <div style="border:1px solid #cbd5e1;border-left:4px solid #2563eb;border-radius:8px;padding:10px;margin-bottom:8px;">
+        <div style="font-weight:700;font-size:13px;">L2 归一检索（多通道逐级召回）</div>
+        <div style="font-size:12px;color:#64748b;margin-top:4px;">别名精确 → 拼音归一 → 编辑距离/模糊 → 规范名子串/分词 → 菜品模板 → （可选）端侧向量；候选带置信度与命中通道。</div>
+      </div>
+      <div style="text-align:center;color:#94a3b8;font-size:14px;">↓</div>
+
+      <div style="border:1px solid #cbd5e1;border-left:4px solid #d97706;border-radius:8px;padding:10px;margin-bottom:8px;">
+        <div style="font-weight:700;font-size:13px;">L3 事实取数 + 规则画像</div>
+        <div style="font-size:12px;color:#64748b;margin-top:4px;">营养事实从本地知识库取；确定性规则引擎出七维画像；OOV 进待确认队列回流补条目。</div>
+      </div>
+
+      <div style="margin-top:10px;font-size:12px;color:#64748b;">对齐状态：<span style="color:#0f766e;">exact_alias</span> / <span>fuzzy</span> / <span>template</span> / <span style="color:#dc2626;">oov</span>，与置信度联动。</div>
+    </div>
+  </div>
+
+  <!-- 阶段路线 -->
+  <div style="margin-top:16px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;">
+    <div style="font-size:15px;font-weight:700;margin-bottom:12px;">③ 模型训练 / 对齐分阶段路线</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+      <div style="flex:1 1 180px;border:1px solid #e2e8f0;border-radius:10px;padding:12px;">
+        <div style="font-weight:700;font-size:13px;color:#0f766e;">阶段 0　免训练</div>
+        <div style="font-size:12px;color:#64748b;margin-top:4px;">提示词 + 别名/规则归一跑通链路，先攒标注样本与失败案例。</div>
+      </div>
+      <div style="flex:1 1 180px;border:1px solid #e2e8f0;border-radius:10px;padding:12px;">
+        <div style="font-weight:700;font-size:13px;color:#2563eb;">阶段 1　监督数据</div>
+        <div style="font-size:12px;color:#64748b;margin-top:4px;">抽取-对齐样本集（schema 见 alignment_dataset_schema.json），评测实体 F1 / 命中率@1@5 / OOV / 区间命中。</div>
+      </div>
+      <div style="flex:1 1 180px;border:1px solid #e2e8f0;border-radius:10px;padding:12px;">
+        <div style="font-weight:700;font-size:13px;color:#d97706;">阶段 2　LoRA（可选）</div>
+        <div style="font-size:12px;color:#64748b;margin-top:4px;">P1 指标不达标再由我方决定是否微调；只调抽取与对齐，不灌入事实知识。</div>
+      </div>
+      <div style="flex:1 1 180px;border:1px solid #e2e8f0;border-radius:10px;padding:12px;">
+        <div style="font-weight:700;font-size:13px;color:#7c3aed;">阶段 3　检索增强</div>
+        <div style="font-size:12px;color:#64748b;margin-top:4px;">端侧轻量 embedding 召回语义近邻；知识库扩容与模型迭代分别版本化下发。</div>
+      </div>
+    </div>
+  </div>
+</div>
+</html>

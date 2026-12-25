@@ -1,0 +1,72 @@
+字段名,所属表,类型,含义,取值/枚举,约束,备注
+food_id,food,TEXT,规范食物唯一标识,cn-raw-xxxxxx / en-fndds-xxxxxx,PK,内部主键不对用户展示
+name_std,food,TEXT,规范名（简体中文）,—,非空,外国食物附通用译名
+food_type,food,TEXT,食物形态,raw/dish/beverage/processed/condiment/snack,非空,决定走原料表还是菜品模板
+category_code,food,TEXT,七维大类编码,见 taxonomy_cn.csv,非空,规则引擎归维依据
+subcategory,food,TEXT,细类,如绿叶菜/红肉/焙烤面点,可空,便于检索与人工复核
+cuisine_region,food,TEXT,菜系地域,cn/en/mixed,默认 cn,区分中餐与外国食物
+energy_kcal,food,REAL,能量（每100g/ml）,kcal,可空,缺失置 NULL，禁止用 0 冒充缺失
+protein_g,food,REAL,蛋白质（每100g/ml）,g,可空,—
+fat_g,food,REAL,脂肪（每100g/ml）,g,可空,—
+carb_g,food,REAL,碳水化合物（每100g/ml）,g,可空,—
+sodium_mg,food,REAL,钠（每100g/ml）,mg,可空,用于油盐糖维度辅助判断
+fiber_g,food,REAL,膳食纤维（每100g/ml）,g,可空,可选增强项
+nutri_basis,food,TEXT,营养数据口径,measured/calculated/estimated/unknown,可空,estimated 必须在 note 注明估算方式
+nutri_confidence,food,TEXT,营养可信度,high/medium/low,可空,与画像置信度联动
+edible_part,food,REAL,可食部比例,0–1,可空,原料适用
+attr_whole_grain,food,INTEGER,是否全谷杂粮,0/1,默认0,主食结构维度
+attr_legume,food,INTEGER,是否大豆/杂豆,0/1,默认0,奶豆坚果维度
+attr_nut,food,INTEGER,是否坚果,0/1,默认0,奶豆坚果维度
+attr_dairy,food,INTEGER,是否奶类,0/1,默认0,奶豆坚果维度
+attr_dark_veg,food,INTEGER,是否深色蔬菜,0/1,默认0,蔬菜水果维度
+attr_processed_meat,food,INTEGER,是否加工肉,0/1,默认0,油盐糖维度
+attr_fried,food,INTEGER,是否典型油炸油煎,0/1,默认0,油盐糖维度
+attr_pickled,food,INTEGER,是否腌制酱卤,0/1,默认0,油盐糖维度
+attr_sugary_drink,food,INTEGER,是否含糖饮品,0/1,默认0,饮水与饮品维度
+source,food,TEXT,数据来源标识,如 cn-fct6 / en-fndds / manual,可空,溯源用
+source_version,food,TEXT,来源版本,如 2021-2023 / 第6版,可空,—
+review_status,food,TEXT,复核状态,pending/verified/estimated,默认 pending,人工质量门
+note,food,TEXT,备注,—,可空,记录配方变异/估算说明
+extra_attrs,food,TEXT,扩展属性预留位,JSON,可空,未建模的自定义标签/属性，避免频繁改表结构
+alias_id,food_alias,TEXT,别名标识,al-xxxxxxx,PK,—
+food_id,food_alias,TEXT,关联规范食物,food.food_id,FK,级联删除
+alias,food_alias,TEXT,别名原文,—,非空,归一匹配入口
+alias_type,food_alias,TEXT,别名类型,alias/local/foreign/short/typo,非空,地方名/译名/错写分开
+lang,food_alias,TEXT,语言,zh/en,默认 zh,—
+source,food_alias,TEXT,别名来源,manual/来源标识,可空,溯源用
+template_id,dish_template,TEXT,模板标识,tpl-xxxxxx,PK,—
+ingredient_ids,dish_template,TEXT,原料 food_id 列表,JSON 数组,可空,菜品按原料类别聚合
+typical_method,dish_template,TEXT,典型做法,蒸/煮/炒/红烧/油炸/烤/拌,可空,对齐烹饪方式枚举
+variant_note,dish_template,TEXT,配方变异提示,—,可空,提示荤素/重油重糖版本差异
+nutrition_basis,dish_template,TEXT,菜品营养口径,ingredient_weighted/similar_dish/unknown,可空,—
+portion_id,portion_ref,TEXT,份量标识,por-xxxxxxx,PK,—
+container,portion_ref,TEXT,容器/量词,碗/杯/个/盘/块/勺/串,非空,口语量词映射
+q_low_g,portion_ref,REAL,份量区间下界,g,非空,区间不输出单点
+q_high_g,portion_ref,REAL,份量区间上界,g,非空,区间不输出单点
+scene,portion_ref,TEXT,适用场景,家常/外卖/餐厅,可空,—
+food_id,portion_ref,TEXT,适用具体食物,food.food_id,FK 可空,空表示通用参照
+category_code,portion_ref,TEXT,适用大类,见 taxonomy_cn.csv,可空,food_id 为空时按大类匹配
+source,portion_ref,TEXT,参照来源,manual/来源标识,可空,—
+category_code,category_map,TEXT,大类编码,见 taxonomy_cn.csv,PK,—
+dimension,category_map,TEXT,归属七维维度,diversity/veg_fruit/staple/protein/dairy_nut/oil_salt_sugar/hydration,非空,—
+rule_id,rule,TEXT,规则标识,rule-xxxxxxx,PK,可回溯
+guide_ref,rule,TEXT,指南依据,膳食指南2022 条目,可空,证据链
+threshold,rule,TEXT,阈值/条件,JSON/自然语言,可空,—
+advice_text,rule,TEXT,建议文案,—,可空,—
+rule_version,rule,TEXT,规则版本,—,非空,随快照记录
+audience,rule,TEXT,适用人群,adult 等,默认 adult,—
+enabled,rule,INTEGER,是否启用,0/1,默认1,—
+kb_version,kb_meta,TEXT,知识库版本,KB-vX.Y.Z,PK,导入校验
+food_count,kb_meta,INTEGER,规范条目数,—,可空,规模对账
+alias_count,kb_meta,INTEGER,别名条数,—,可空,—
+built_at,kb_meta,TEXT,构建时间,ISO 时间戳,可空,—
+source_note,kb_meta,TEXT,来源与对账说明,文本/JSON,可空,记录本包接入的来源组合
+checksum,kb_meta,TEXT,包校验值,哈希,可空,防篡改/版本比对
+ext_id,nutrition_ext,TEXT,扩展营养素标识,ext-xxxxxxx,PK,—
+food_id,nutrition_ext,TEXT,关联规范食物,food.food_id,FK,级联删除
+nutrient_code,nutrition_ext,TEXT,营养素编码,如 vitamin_c/calcium/iron,非空,与主表核心字段互补
+name_cn,nutrition_ext,TEXT,营养素中文名,如 维生素C/钙/铁,可空,—
+value,nutrition_ext,REAL,营养素含量,按 unit,可空,缺失置 NULL，禁止 0 冒充
+unit,nutrition_ext,TEXT,单位,mg/μg/g,可空,—
+source,nutrition_ext,TEXT,营养素来源标识,如 cn-food-mcp / USDA SR Legacy,可空,溯源用
+source_version,nutrition_ext,TEXT,来源版本,如 1.0.0 / 2018-04,可空,—

@@ -1,0 +1,17 @@
+alias_id,food_id,alias,alias_type,lang,source
+al-000001,cn-raw-000001,白饭,alias,zh,manual
+al-000002,cn-raw-000001,大米饭,alias,zh,manual
+al-000003,cn-raw-000005,西红柿,alias,zh,manual
+al-000004,cn-raw-000005,洋柿子,local,zh,manual
+al-000005,cn-raw-000008,鸡胸脯肉,alias,zh,manual
+al-000006,cn-raw-000008,鸡胸,short,zh,manual
+al-000007,cn-raw-000013,绿菜花,alias,zh,manual
+al-000008,cn-raw-000013,西兰花茎,typo,zh,manual
+al-000009,en-raw-000003,鲑鱼,foreign,zh,manual
+al-000010,en-raw-000003,salmon,foreign,en,manual
+al-000011,cn-raw-000010,牛乳,alias,zh,manual
+al-000012,cn-raw-000011,北豆腐,alias,zh,manual
+al-000013,cn-bev-000002,奶茶三分糖,alias,zh,manual
+al-000014,cn-bev-000003,可乐儿,local,zh,manual
+al-000015,cn-raw-000007,瘦肉,short,zh,manual
+al-000016,en-raw-000001,全麦吐司,alias,zh,manual

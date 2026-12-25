@@ -1,0 +1,29 @@
+usda_id,usda_code,USDA 原名,映射 category_code,food_type,处理说明
+1,0100,Dairy and Egg Products,milk,raw,描述含 egg 再细分 egg；奶酪/鲜奶归 milk
+2,0200,Spices and Herbs,condiment,condiment,香辛料归调味
+3,0300,Baby Foods,other,processed,婴幼儿食品首版待复核
+4,0400,Fats and Oils,condiment,condiment,油脂归调味
+5,0500,Poultry Products,meat_poultry,raw,禽肉条目
+6,0600,Soups, Sauces, and Gravies,condiment,processed,汤/酱/肉汁归调味
+7,0700,Sausages and Luncheon Meats,meat_livestock,processed,加工肉打 attr_processed_meat
+8,0800,Breakfast Cereals,grain_staple,processed,早餐谷物
+9,0900,Fruits and Fruit Juices,fruit,raw,描述含 juice 再调 beverage；果汁打含糖饮品标记
+10,1000,Pork Products,meat_livestock,raw,猪肉制品
+11,1100,Vegetables and Vegetable Products,vegetable,raw,蔬菜制品
+12,1200,Nut and Seed Products,nut,raw,坚果与种子
+13,1300,Beef Products,meat_livestock,raw,牛肉制品
+14,1400,Beverages,beverage,beverage,含糖饮料打 attr_sugary_drink
+15,1500,Finfish and Shellfish Products,aquatic,raw,鱼虾贝水产
+16,1600,Legumes and Legume Products,legume,raw,豆类制品
+17,1700,Lamb, Veal, and Game Products,meat_livestock,raw,羊/犊牛/野味
+18,1800,Baked Products,grain_staple,processed,焙烤面点
+19,1900,Sweets,processed_sweet,processed,糖果甜点
+20,2000,Cereal Grains and Pasta,grain_staple,raw,谷物与面食
+21,2100,Fast Foods,other,dish,复合快餐，待菜品模板
+22,2200,Meals, Entrees, and Side Dishes,other,dish,复合主菜/配菜，待菜品模板
+23,2500,Snacks,processed_sweet,snack,零食
+24,3500,American Indian/Alaska Native Foods,other,dish,地方菜，待复核
+25,3600,Restaurant Foods,other,dish,餐厅菜，待菜品模板
+26,4500,Branded Food Products Database,—,—,排除：品牌包装食品按口径不纳入
+27,2600,Quality Control Materials,—,—,排除：质控材料非食物
+28,1410,Alcoholic Beverages,beverage,beverage,含酒精饮品

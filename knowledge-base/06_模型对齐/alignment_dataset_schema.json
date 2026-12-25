@@ -1,0 +1,102 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "食之以衡 · 抽取-对齐训练样本格式",
+  "description": "样本由自然语言饮食描述 → 结构化候选 + 知识库对齐结果。营养数值不进入训练样本，全部由知识库提供。",
+  "type": "object",
+  "required": ["sample_id", "raw_text", "entries"],
+  "properties": {
+    "sample_id": { "type": "string", "description": "样本编号，如 tr-000123" },
+    "raw_text": { "type": "string", "description": "用户原始输入，保留口语/错别字/否定表达" },
+    "context": { "type": "string", "description": "当日已有条目摘要，用于合并去重，可空" },
+    "slice": {
+      "type": "string",
+      "description": "评测切片",
+      "enum": ["cn_home", "mixed_takeout", "hotpot_bbq", "drink_snack", "staple_breakfast", "foreign_food", "colloquial_typo", "negation_degree"]
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["mention", "align_status", "confidence"],
+        "properties": {
+          "mention": { "type": "string", "description": "原文提到的食物说法" },
+          "name_std": { "type": "string", "description": "知识库规范名，对齐命中时填写" },
+          "food_id": { "type": "string", "description": "知识库规范条目 ID，未命中可空" },
+          "quantity_expr": { "type": "string", "description": "原文量词，如 半碗/几块/一杯" },
+          "q_low_g": { "type": ["number", "null"], "description": "份量区间下界 g，缺失置 null" },
+          "q_high_g": { "type": ["number", "null"], "description": "份量区间上界 g，缺失置 null" },
+          "method": {
+            "type": "string",
+            "enum": ["蒸", "煮", "炒", "红烧", "油炸", "烤", "拌", "腌", "其他", "未知"]
+          },
+          "category_code": { "type": "string", "description": "对齐后的七维大类，见 taxonomy_cn.csv" },
+          "align_status": {
+            "type": "string",
+            "enum": ["exact_alias", "pinyin", "fuzzy", "template", "oov"],
+            "description": "exact_alias 别名精确 / pinyin 拼音归一 / fuzzy 编辑距离或子串模糊 / template 菜品模板拆分 / oov 未命中"
+          },
+          "confidence": { "type": "string", "enum": ["high", "medium", "low"] }
+        }
+      }
+    },
+    "sensory": {
+      "type": "object",
+      "description": "主观感受，与营养事实分离；source 标注来源",
+      "properties": {
+        "oily": { "type": ["string", "null"] },
+        "sweet": { "type": ["string", "null"] },
+        "salty": { "type": ["string", "null"] },
+        "spicy": { "type": ["string", "null"] },
+        "taste": { "type": ["string", "null"] },
+        "source": { "type": "string", "enum": ["explicit_user_text", "user_tag", "model_inferred"] }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "annotator": { "type": "string" },
+        "annotated_at": { "type": "string", "format": "date" },
+        "note": { "type": "string" }
+      }
+    }
+  },
+  "example": {
+    "sample_id": "tr-000001",
+    "raw_text": "早上一个馒头一杯牛奶，中午番茄炒蛋盖半碗米饭，晚上有点油的凉拌黄瓜",
+    "slice": "cn_home",
+    "entries": [
+      {
+        "mention": "馒头", "name_std": "馒头", "food_id": "cn-raw-000002",
+        "quantity_expr": "一个", "q_low_g": 80, "q_high_g": 120,
+        "method": "蒸", "category_code": "grain_staple",
+        "align_status": "exact_alias", "confidence": "high"
+      },
+      {
+        "mention": "牛奶", "name_std": "牛奶", "food_id": "cn-raw-000010",
+        "quantity_expr": "一杯", "q_low_g": 200, "q_high_g": 250,
+        "method": "未知", "category_code": "milk",
+        "align_status": "exact_alias", "confidence": "high"
+      },
+      {
+        "mention": "番茄炒蛋", "name_std": "番茄炒蛋", "food_id": "cn-dish-000001",
+        "quantity_expr": "一份", "q_low_g": 150, "q_high_g": 220,
+        "method": "炒", "category_code": "vegetable",
+        "align_status": "template", "confidence": "medium"
+      },
+      {
+        "mention": "米饭", "name_std": "米饭", "food_id": "cn-raw-000001",
+        "quantity_expr": "半碗", "q_low_g": 100, "q_high_g": 150,
+        "method": "煮", "category_code": "grain_staple",
+        "align_status": "exact_alias", "confidence": "high"
+      },
+      {
+        "mention": "凉拌黄瓜", "name_std": "凉拌黄瓜", "food_id": "cn-dish-000004",
+        "quantity_expr": "一份", "q_low_g": 120, "q_high_g": 180,
+        "method": "拌", "category_code": "vegetable",
+        "align_status": "template", "confidence": "medium"
+      }
+    ],
+    "sensory": { "oily": "有点油", "sweet": null, "salty": null, "spicy": null, "taste": null, "source": "explicit_user_text" }
+  }
+}

@@ -1,0 +1,13 @@
+portion_id,food_id,category_code,container,q_low_g,q_high_g,scene,source
+PR-0001,,grain_staple,一碗米饭,150,250,家常/外卖,manual
+PR-0002,,grain_staple,一碗粥,200,350,家常,manual
+PR-0003,,grain_staple,一个馒头,80,120,家常,manual
+PR-0004,,grain_staple,一个包子,80,120,家常/早餐,manual
+PR-0005,,grain_staple,一碗面条,250,400,家常/外卖,manual
+PR-0006,,egg,一个鸡蛋,50,60,家常,manual
+PR-0007,,milk,一杯牛奶,200,250,家常/早餐,manual
+PR-0008,,vegetable,一碟蔬菜,100,200,家常,manual
+PR-0009,,vegetable,一盘炒菜,200,400,家常/外卖,manual
+PR-0010,,nut,一把坚果,15,30,零食,manual
+PR-0011,,condiment,一汤匙油,10,15,家常烹调,manual
+PR-0012,,meat_livestock,一份外卖肉菜,150,300,外卖,manual

@@ -1,0 +1,15 @@
+﻿category_code,dimension,label_cn,sort_order
+grain_staple,staple,主食,1
+vegetable,veg_fruit,蔬菜,2
+fruit,veg_fruit,水果,3
+meat_livestock,protein,畜肉,4
+meat_poultry,protein,禽肉,5
+aquatic,protein,水产,6
+egg,protein,蛋类,7
+milk,dairy_nut,奶类,8
+legume,dairy_nut,大豆杂豆,9
+nut,dairy_nut,坚果,10
+processed_sweet,oil_salt_sugar,糖甜点,11
+beverage,hydration,饮品,12
+condiment,oil_salt_sugar,调味,13
+other,diversity,待分类,14

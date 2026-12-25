@@ -1,0 +1,26 @@
+category_code,大类名,细类,归属维度,示例食物,七维核心
+grain_staple,谷薯主食,稻米/米面制品,staple,米饭/馒头/面条/白粥,是
+grain_staple,谷薯主食,全谷杂粮,staple,燕麦/小米/糙米/玉米/全麦面包,是
+grain_staple,谷薯主食,薯类杂豆主食,staple,红薯/土豆/山药/芋头/杂粮粥,是
+vegetable,蔬菜,叶菜类,veg_fruit,菠菜/白菜/油麦菜/生菜,是
+vegetable,蔬菜,根茎瓜茄类,veg_fruit,番茄/茄子/黄瓜/胡萝卜/冬瓜,是
+vegetable,蔬菜,菌菇藻类,veg_fruit,香菇/平菇/海带/木耳,是
+vegetable,蔬菜,豆制品鲜菜,veg_fruit,豆腐/豆浆/毛豆（另见 legume 属性）,是
+fruit,水果,鲜果/瓜果,veg_fruit,苹果/香蕉/橙子/西瓜/葡萄,是
+fruit,水果,干果/果干,veg_fruit,葡萄干/红枣/柿饼（注意加糖）,是
+meat_livestock,畜肉,红肉,protein,猪肉/牛肉/羊肉/猪肝,是
+meat_livestock,畜肉,加工畜肉,oil_salt_sugar,火腿/香肠/腊肉/培根,是
+meat_poultry,禽肉,鸡鸭肉,protein,鸡肉/鸭肉/鹅肉/鸡翅,是
+aquatic,水产,鱼虾贝,protein,鲫鱼/鲈鱼/虾/带鱼/扇贝,是
+egg,蛋,蛋类,protein,鸡蛋/鸭蛋/鹌鹑蛋/皮蛋,是
+milk,奶类,鲜奶/酸奶/奶制品,dairy_nut,牛奶/酸奶/奶酪/羊奶,是
+legume,大豆杂豆,大豆制品,dairy_nut,黄豆/豆腐/豆浆/豆干/鹰嘴豆,是
+nut,坚果,坚果种子,dairy_nut,核桃/花生/巴旦木/瓜子/芝麻,是
+processed_sweet,加工食品,焙烤面点,oil_salt_sugar,面包/蛋糕/饼干/月饼,是
+processed_sweet,加工食品,糖渍蜜饯零食,oil_salt_sugar,糖果/蜜饯/薯片/膨化食品,是
+processed_sweet,加工食品,复合预制菜,oil_salt_sugar,速冻饺子/方便面/罐头,是
+beverage,饮品,白水/淡饮,hydration,白开水/矿泉水/淡茶水,是
+beverage,饮品,含糖饮品,hydration,奶茶/可乐/果汁饮料/含糖咖啡,是
+beverage,饮品,含酒精饮品,hydration,啤酒/红酒/白酒（仅记录不做诊断）,否
+condiment,调味品,油盐酱醋,oil_salt_sugar,食用油/盐/酱油/糖/辣酱（一般不单独记餐）,否
+other,其他,难以归类,diversity,无法归入上述大类的食物,否

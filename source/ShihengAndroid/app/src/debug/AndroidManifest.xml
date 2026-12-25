@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- 仅 debug 构建包含：端侧模型识别效果评测入口（不进入 release 包） -->
+        <activity
+            android:name=".LlmEvalActivity"
+            android:exported="true" />
+    </application>
+</manifest>

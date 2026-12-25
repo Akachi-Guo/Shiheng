@@ -1,0 +1,32 @@
+food_id,name_std,food_type,category_code,subcategory,cuisine_region,energy_kcal,protein_g,fat_g,carb_g,sodium_mg,fiber_g,nutri_basis,nutri_confidence,edible_part,attr_whole_grain,attr_legume,attr_nut,attr_dairy,attr_dark_veg,attr_processed_meat,attr_fried,attr_pickled,attr_sugary_drink,source,review_status,note
+cn-raw-000001,米饭,raw,grain_staple,稻米制品,cn,116,2.6,0.3,25.9,2,0.3,estimated,low,1.0,0,0,0,0,0,0,0,0,0,manual,pending,演示占位值正式入库以成分表为准
+cn-raw-000002,馒头,raw,grain_staple,米面制品,cn,223,7.0,1.1,47.0,165,1.3,estimated,low,1.0,0,0,0,0,0,0,0,0,0,manual,pending,演示占位
+cn-raw-000003,燕麦片,raw,grain_staple,全谷杂粮,cn,377,15.0,7.0,61.0,2,10.0,estimated,low,1.0,1,0,0,0,0,0,0,0,0,manual,pending,演示占位
+cn-raw-000004,菠菜,raw,vegetable,叶菜类,cn,28,2.6,0.3,4.5,85,1.7,estimated,low,0.89,0,0,0,0,1,0,0,0,0,manual,pending,深色蔬菜演示占位
+cn-raw-000005,番茄,raw,vegetable,瓜茄类,cn,20,0.9,0.2,4.0,5,0.5,estimated,low,0.97,0,0,0,0,0,0,0,0,0,manual,pending,别名西红柿
+cn-raw-000006,苹果,raw,fruit,鲜果,cn,54,0.2,0.2,13.5,1,2.4,estimated,low,0.86,0,0,0,0,0,0,0,0,0,manual,pending,演示占位
+cn-raw-000007,猪瘦肉,raw,meat_livestock,红肉,cn,143,20.3,6.2,1.5,57,0.0,estimated,low,1.0,0,0,0,0,0,0,0,0,0,manual,pending,演示占位
+cn-raw-000008,鸡胸肉,raw,meat_poultry,鸡鸭肉,cn,133,19.4,5.0,2.5,64,0.0,estimated,low,1.0,0,0,0,0,0,0,0,0,0,manual,pending,别名鸡胸脯肉
+cn-raw-000009,鸡蛋,raw,egg,蛋类,cn,144,13.3,8.8,2.8,131,0.0,estimated,low,0.88,0,0,0,0,0,0,0,0,0,manual,pending,演示占位
+cn-raw-000010,牛奶,raw,milk,鲜奶,cn,54,3.0,3.2,3.4,37,0.0,estimated,low,1.0,0,0,0,1,0,0,0,0,0,manual,pending,演示占位
+cn-raw-000011,豆腐,raw,legume,大豆制品,cn,82,8.1,3.7,3.8,7,0.4,estimated,low,1.0,0,1,0,0,0,0,0,0,0,manual,pending,演示占位
+cn-raw-000012,核桃,raw,nut,坚果,cn,646,14.9,58.8,19.1,6,9.5,estimated,low,0.43,0,0,1,0,0,0,0,0,0,manual,pending,演示占位
+cn-raw-000013,西兰花,raw,vegetable,花薹类,cn,36,4.1,0.6,4.3,33,1.6,estimated,low,0.83,0,0,0,0,1,0,0,0,0,manual,pending,别名绿菜花
+cn-raw-000014,带鱼,raw,aquatic,鱼虾贝,cn,127,17.7,4.9,3.1,150,0.0,estimated,low,0.74,0,0,0,0,0,0,0,0,0,manual,pending,演示占位
+cn-dish-000001,番茄炒蛋,dish,vegetable,家常菜,cn,120,6.0,8.0,6.0,180,0.6,estimated,low,,0,0,0,0,0,0,0,0,0,manual,estimated,菜品按原料模板估算
+cn-dish-000002,麻婆豆腐,dish,legume,家常菜,cn,150,8.0,10.0,7.0,320,1.0,estimated,low,,0,1,0,0,0,0,0,1,0,manual,estimated,含辣油盐偏重
+cn-dish-000003,红烧肉,dish,meat_livestock,家常菜,cn,390,12.0,35.0,6.0,280,0.0,estimated,low,,0,0,0,0,0,0,0,0,0,manual,estimated,高脂红烧
+cn-dish-000004,凉拌黄瓜,dish,vegetable,家常菜,cn,45,1.5,2.5,4.0,120,0.7,estimated,low,,0,0,0,0,0,0,0,0,0,manual,estimated,拌菜
+cn-dish-000005,炸鸡块,dish,meat_poultry,外卖小吃,cn,270,15.0,17.0,14.0,480,0.5,estimated,low,,0,0,0,0,0,0,1,0,0,manual,estimated,油炸加工
+cn-bev-000001,白开水,beverage,beverage,白水,cn,0,0.0,0.0,0.0,0,0.0,unknown,high,1.0,0,0,0,0,0,0,0,0,0,manual,verified,无营养成分
+cn-bev-000002,奶茶,beverage,beverage,含糖饮品,cn,90,1.5,3.0,13.0,40,0.0,estimated,low,,0,0,0,0,0,0,0,0,1,manual,estimated,含糖饮品
+cn-bev-000003,可乐,beverage,beverage,含糖饮品,cn,43,0.0,0.0,10.8,10,0.0,estimated,low,,0,0,0,0,0,0,0,0,1,manual,pending,含糖碳酸饮料
+en-raw-000001,全麦面包,raw,grain_staple,焙烤面点,en,247,13.0,3.4,41.0,400,7.0,estimated,low,1.0,1,0,0,0,0,0,0,0,0,en-fndds,pending,USDA 映射示例
+en-raw-000002,牛排,raw,meat_livestock,红肉,en,271,26.0,18.0,0.0,62,0.0,estimated,low,1.0,0,0,0,0,0,0,0,0,0,en-fndds,pending,USDA 映射示例
+en-raw-000003,三文鱼,raw,aquatic,鱼虾贝,en,208,20.4,13.4,0.0,59,0.0,estimated,low,1.0,0,0,0,0,0,0,0,0,0,en-fndds,pending,别名鲑鱼
+en-raw-000004,意面(煮),raw,grain_staple,谷物制品,en,158,5.8,0.9,31.0,1,1.8,estimated,low,1.0,0,0,0,0,0,0,0,0,0,en-fndds,pending,USDA 映射示例
+en-raw-000005,橙子,raw,fruit,鲜果,en,47,0.9,0.1,11.8,0,2.4,estimated,low,0.74,0,0,0,0,0,0,0,0,0,en-fndds,pending,USDA 映射示例
+en-raw-000006,奶酪,raw,milk,奶制品,en,402,25.0,33.0,1.3,620,0.0,estimated,low,1.0,0,0,0,1,0,0,0,0,0,en-fndds,pending,USDA 映射示例
+en-dish-000001,凯撒沙拉,dish,vegetable,西式凉菜,en,180,6.0,14.0,8.0,380,2.0,estimated,low,,0,0,0,0,0,0,0,0,0,en-fndds,estimated,沙拉含酱
+en-proc-000001,薯片,raw,processed_sweet,膨化零食,en,536,7.0,35.0,53.0,600,4.0,estimated,low,1.0,0,0,0,0,0,0,1,0,0,en-fndds,pending,高油高盐零食
+en-proc-000002,甜饼干,raw,processed_sweet,焙烤点心,en,502,6.0,22.0,71.0,450,2.0,estimated,low,1.0,0,0,0,0,0,0,0,0,0,en-fndds,pending,加工食品
